@@ -6,7 +6,7 @@
   <title>Portal do Aluno · Reserva de Salas - Faculdade Medicina do Sertão</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" href="assets/fms-logo.png">
 </head>
@@ -18,141 +18,157 @@
     </div>
   </header>
 
-  <main class="student-content">
-    <div class="student-heading">
-      <span class="access-tag">Agendamento acadêmico</span>
-      <h1>Reserve uma sala</h1>
-      <p>Preencha seus dados, escolha a data e consulte os horários disponíveis em tempo real.</p>
+  <main class="student-content wz-page">
+    <div class="wz-hero">
+      <div>
+        <span class="wz-eyebrow">Portal do aluno</span>
+        <h1>Reserve uma sala de estudo</h1>
+        <p>Siga os passos e, em menos de um minuto, sua sala está garantida.</p>
+      </div>
+      <a class="wz-hero-link" href="#consultar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Já reservou? Consultar</a>
     </div>
 
-    <div class="student-layout">
-      <form class="student-form-card" id="studentForm" novalidate>
-        <div class="card-heading">
-          <span class="step-number">1</span>
-          <div>
-            <h2>Dados da reserva</h2>
-            <p>Informe seus dados acadêmicos.</p>
+    <div class="student-layout wz-layout">
+      <section class="student-receipt wz-done" id="studentReceipt" hidden aria-labelledby="receiptTitle">
+        <span class="wz-done-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span>
+        <h2 id="receiptTitle">Reserva confirmada!</h2><p id="receiptSummary"></p>
+        <div class="receipt-actions"><button class="primary-button" id="downloadReceipt" type="button">Salvar comprovante em PDF</button><a class="secondary-button" id="manageReceiptLink" href="#" hidden>Gerenciar minha reserva</a><button class="secondary-button" id="copyReservationLink" type="button">Copiar link privado</button><button class="secondary-button" id="newBookingButton" type="button">Fazer outra reserva</button></div>
+        <p class="receipt-note">Guarde o PDF ou o link privado para consultar, alterar ou cancelar esta reserva depois. O link é válido até 30 dias após a data da reserva.</p>
+      </section>
+      <section class="student-receipt" id="studentManage" hidden aria-labelledby="manageTitle">
+        <span class="access-tag">Seu agendamento</span><h2 id="manageTitle">Minha reserva</h2><div id="managedReservationDetails"></div>
+        <div class="receipt-actions"><button class="primary-button" id="downloadManagedReceipt" type="button" hidden>Salvar comprovante em PDF</button><button class="secondary-button" id="editStudentReservation" type="button" hidden>Alterar reserva</button><button class="secondary-button danger-button" id="cancelStudentReservation" type="button" hidden>Cancelar minha reserva</button></div>
+        <p class="form-error" id="manageError" hidden></p>
+        <form id="studentEditForm" class="student-edit-form" hidden novalidate>
+          <h3>Alterar reserva</h3>
+          <p class="receipt-note">Escolha uma nova sala, data ou horário. O grupo e o RA do responsável permanecem os mesmos. Alterações e cancelamentos são permitidos até o início da reserva.</p>
+          <div class="form-grid two-columns">
+            <label><span>Data</span><input id="editStudentDate" type="date" required></label>
+            <label><span>Sala</span><select id="editStudentRoom" required></select></label>
+            <label><span>Duração</span><select id="editStudentDuration" required><option value="1">1 hora</option><option value="2">2 horas</option></select></label>
+            <label><span>Horário disponível</span><select id="editStudentTime" required></select></label>
           </div>
-        </div>
+          <p class="receipt-note" id="editStudentHelp"></p>
+          <p class="form-error" id="editStudentError" role="alert" hidden></p>
+          <div class="receipt-actions"><button class="primary-button" type="submit" id="saveStudentEdit">Salvar alterações</button><button class="secondary-button" type="button" id="closeStudentEdit">Voltar</button></div>
+        </form>
+      </section>
 
-        <label>
-          <span>Nome completo *</span>
-          <input id="studentName" required maxlength="120" placeholder="Digite seu nome completo">
-        </label>
+      <form class="student-form-card wz-card" id="studentForm" novalidate>
+        <header class="wz-progress">
+          <div class="wz-progress-top"><span id="wizardCounter">Passo 1 de 6</span><strong id="wizardStepName">Regras</strong></div>
+          <span class="wz-progress-bar" aria-hidden="true"><span id="wizardBar"></span></span>
+          <ol class="wz-steps" id="bookingSteps" aria-label="Etapas da reserva"><li data-step-nav="1"><button type="button" data-goto-step="1" disabled><span class="wz-dot">1</span><span class="wz-label">Regras</span></button></li><li data-step-nav="2"><button type="button" data-goto-step="2" disabled><span class="wz-dot">2</span><span class="wz-label">Dia</span></button></li><li data-step-nav="3"><button type="button" data-goto-step="3" disabled><span class="wz-dot">3</span><span class="wz-label">Sala</span></button></li><li data-step-nav="4"><button type="button" data-goto-step="4" disabled><span class="wz-dot">4</span><span class="wz-label">Horário</span></button></li><li data-step-nav="5"><button type="button" data-goto-step="5" disabled><span class="wz-dot">5</span><span class="wz-label">Grupo</span></button></li><li data-step-nav="6"><button type="button" data-goto-step="6" disabled><span class="wz-dot">6</span><span class="wz-label">Confirmar</span></button></li></ol>
+        </header>
 
-        <div class="form-grid two-columns">
-          <label>
-            <span>RA *</span>
-            <input id="studentRa" required maxlength="30" placeholder="Digite seu RA">
-          </label>
-          <label>
-            <span>E-mail</span>
-            <input id="studentEmail" type="email" required maxlength="140" placeholder="nome@instituicao.com.br">
-          </label>
-        </div>
+        <section class="wz-step" data-step="1" aria-labelledby="wzRulesTitle">
+          <div class="wz-step-head"><h2 tabindex="-1" id="wzRulesTitle">Antes de começar</h2><p>Estas são as regras principais para usar as salas.</p></div>
+          <ul class="wz-rules"><li class="wz-rule"><span class="wz-rule-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg></span><span><strong>Seg. a sex., 8h às 17h</strong><small>Para hoje ou os próximos 2 dias.</small></span></li><li class="wz-rule"><span class="wz-rule-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><strong>Até 2 horas por dia</strong><small>Limite por aluno, somando reservas.</small></span></li><li class="wz-rule"><span class="wz-rule-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M16 4.5a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3"/></svg></span><span><strong>Grupo de 3 a 10 alunos</strong><small>Com RAs cadastrados e ativos.</small></span></li><li class="wz-rule"><span class="wz-rule-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l2.5 2.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M4 4l2 2"/></svg></span><span><strong>Tolerância de 10 min</strong><small>Depois disso a reserva pode cair.</small></span></li><li class="wz-rule"><span class="wz-rule-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M8 8a5 5 0 0 0 7 7M12 3v2M3 12h2M19 12h2"/></svg></span><span><strong>Proibido comer ou dormir</strong><small>Uso somente acadêmico.</small></span></li><li class="wz-rule"><span class="wz-rule-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/></svg></span><span><strong>Deixe a sala organizada</strong><small>Preserve móveis e equipamentos.</small></span></li></ul>
+          <details class="wz-all-rules" id="regras"><summary>Ver todas as regras de utilização</summary><ol class="rules-list">
+          <li>Reservas de segunda a sexta-feira, das 8h às 17h.</li>
+          <li>Cada aluno poderá reservar no máximo 2 horas por dia.</li>
+          <li>Todos os RAs informados devem estar cadastrados e ativos.</li>
+          <li>Reservas somente para hoje e os próximos 2 dias corridos. Datas bloqueadas pela administração não estão disponíveis.</li>
+          <li>A sala poderá ser reservada apenas para um grupo de no mínimo 3 pessoas e no máximo 10 pessoas por reserva. É obrigatório informar 3 RAs, incluindo o do responsável; os demais são opcionais.</li>
+          <li>A reserva será válida somente após a confirmação no sistema.</li>
+          <li>Utilize a sala exclusivamente durante o período reservado, respeitando rigorosamente o horário de início e término.</li>
+          <li>Não ocupe uma sala sem realizar a reserva previamente.</li>
+          <li>Após 10 minutos de atraso, a reserva poderá ser cancelada automaticamente.</li>
+          <li>Mantenha o ambiente limpo, organizado e nas mesmas condições em que foi encontrado.</li>
+          <li>Preserve móveis, equipamentos e demais materiais disponíveis.</li>
+          <li>Não retire, movimente ou leve para fora da sala itens, equipamentos ou materiais disponibilizados pela instituição.</li>
+          <li>Não leve puffs para as salas.</li>
+          <li>Respeite a capacidade da sala e as normas de convivência da instituição.</li>
+          <li>Use a sala somente para finalidade acadêmica e institucional. <strong>Não é permitido COMER OU DORMIR nas salas.</strong></li>
+          <li>A instituição poderá cancelar, alterar ou bloquear reservas por necessidades operacionais.</li>
+        </ol></details>
+          <label class="wz-accept"><input type="checkbox" id="studentRules" required><span class="wz-check" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></span><span>Li e concordo com as regras de utilização das salas.</span></label>
+        </section>
 
-        <label>
-          <span>Data da reserva *</span>
-          <input id="studentDate" type="date" required>
-        </label>
+        <section class="wz-step" data-step="2" aria-labelledby="wzDayTitle" hidden>
+          <div class="wz-step-head"><h2 tabindex="-1" id="wzDayTitle">Para qual dia?</h2><p id="studentDateHelp">Reserve para hoje ou os próximos 2 dias corridos, de segunda a sexta-feira.</p></div>
+          <div class="date-chips wz-days" id="studentDateChips" role="radiogroup" aria-labelledby="wzDayTitle"></div>
+          <input id="studentDate" type="date" required hidden aria-labelledby="wzDayTitle">
+        </section>
 
-        <div class="student-room-field">
-          <span>Sala e horário *</span>
-          <button class="room-picker-button" id="studentRoomPicker" type="button">
-            <span class="room-picker-icon">
-              <svg viewBox="0 0 24 24"><path d="M4 20V7l8-4 8 4v13M9 20v-5h6v5"/></svg>
-            </span>
-            <span>
-              <strong id="studentRoomChoice">Escolher sala e horário</strong>
-              <small id="studentRoomHelp">Veja apenas os horários disponíveis</small>
-            </span>
-            <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
+        <section class="wz-step" data-step="3" aria-labelledby="wzRoomTitle" hidden>
+          <div class="wz-step-head"><h2 tabindex="-1" id="wzRoomTitle">Escolha a sala</h2><p id="wzRoomHelp">Veja quantos horários cada sala ainda tem livres.</p></div>
+          <div class="wz-room-tools">
+            <label class="wz-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr-only">Buscar sala</span><input type="search" id="roomSearch" placeholder="Buscar sala..."></label>
+            <div class="wz-shift" role="group" aria-label="Turno"><button type="button" data-shift="all" aria-pressed="true">Todos</button><button type="button" data-shift="morning" aria-pressed="false">Manhã</button><button type="button" data-shift="afternoon" aria-pressed="false">Tarde</button></div>
+          </div>
+          <div class="wz-rooms" id="roomCards" role="radiogroup" aria-labelledby="wzRoomTitle"></div>
+        </section>
 
-          <div class="duration-control" id="durationControl" hidden>
-            <div>
-              <strong>Duração da reserva *</strong>
-              <small id="durationHelp">Escolha obrigatoriamente 1 ou 2 horas.</small>
-            </div>
-            <div class="duration-options" role="group" aria-label="Duração da reserva">
+        <section class="wz-step" data-step="4" aria-labelledby="wzTimeTitle" hidden>
+          <div class="wz-step-head"><h2 tabindex="-1" id="wzTimeTitle">Escolha o horário</h2><p id="wzTimeHelp"></p></div>
+          <div class="wz-times" id="timeChips" role="radiogroup" aria-labelledby="wzTimeTitle"></div>
+          <div class="wz-duration" id="durationControl">
+            <div><strong>Por quanto tempo?</strong><small id="durationHelp">Escolha 1 ou 2 horas.</small></div>
+            <div class="duration-options wz-seg" role="group" aria-label="Duração da reserva">
               <button type="button" data-duration="1">1 hora</button>
               <button type="button" data-duration="2">2 horas</button>
             </div>
           </div>
-        </div>
+        </section>
+
+        <section class="wz-step" data-step="5" aria-labelledby="stepGroupTitle" hidden>
+          <div class="wz-step-head"><h2 tabindex="-1" id="stepGroupTitle">Quem vai usar a sala?</h2><p>Use os RAs cadastrados pela administração, incluindo o seu.</p></div>
+          <fieldset class="student-group">
+            <legend class="sr-only">Alunos do grupo</legend>
+            <div class="group-selector-heading"><div><strong>Quantidade de alunos</strong><small>De 3 a 10 pessoas, incluindo você</small></div>
+              <div class="group-stepper" role="group" aria-label="Selecionar quantidade de alunos">
+                <button id="decreaseParticipants" type="button" aria-label="Diminuir quantidade de alunos" disabled>−</button>
+                <output id="studentParticipantCount" aria-live="polite">3</output>
+                <button id="increaseParticipants" type="button" aria-label="Aumentar quantidade de alunos">+</button>
+              </div>
+            </div>
+            <input id="studentParticipants" type="hidden" min="3" max="10" value="3">
+            <p id="studentParticipantsHelp" class="group-help">Os 3 primeiros RAs são obrigatórios. Os demais são opcionais.</p>
+            <label class="group-ra-card group-owner"><span><b class="group-student-number">01</b>Seu RA <small>Responsável pela reserva</small></span><input id="studentRa" type="text" inputmode="numeric" pattern="[0-9]{9}" minlength="9" maxlength="9" required placeholder="RA com 9 números" aria-label="Seu RA, aluno 1, obrigatório"></label>
+            <div id="studentGroupRas" class="group-ra-grid"></div>
+            <p id="studentGroupProgress" class="group-progress" role="status" aria-live="polite"></p>
+          </fieldset>
+        </section>
+
+        <section class="wz-step" data-step="6" aria-labelledby="stepConfirmTitle" hidden>
+          <div class="wz-step-head"><h2 tabindex="-1" id="stepConfirmTitle">Confira e confirme</h2><p>Revise os dados. Toque em um item para alterar.</p></div>
+          <div class="wz-ticket" id="bookingSummary" aria-live="polite"></div>
+        </section>
 
         <input type="hidden" id="studentRoomId">
         <input type="hidden" id="studentTime">
         <input type="hidden" id="studentDuration" value="">
 
-        <label class="rules-accept">
-          <input type="checkbox" id="studentRules" required>
-          <span>Li e concordo com as regras de utilização das salas.</span>
-        </label>
-
-        <p class="form-error" id="studentError" hidden></p>
-        <button class="primary-button student-submit" type="submit" id="submitButton">Confirmar reserva</button>
+        <footer class="wz-nav student-submit-bar">
+          <p class="form-error" id="studentError" hidden></p>
+          <div class="wz-nav-buttons">
+            <button class="secondary-button wz-back" id="wizardBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Voltar</button>
+            <button class="primary-button wz-next" id="wizardNext" type="button">Avançar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="primary-button wz-submit student-submit" type="submit" id="submitButton" hidden>Confirmar reserva</button>
+          </div>
+        </footer>
       </form>
 
-      <aside class="rules-card">
-        <div class="card-heading">
-          <span class="rules-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          </span>
-          <div>
-            <h2>Regras de utilização</h2>
-            <p>Antes de reservar, leia atentamente.</p>
-          </div>
-        </div>
-        <ol class="rules-list">
-          <li>Reservas de segunda a sexta-feira, das 8h às 17h.</li>
-          <li>Cada aluno poderá reservar no máximo 2 horas por dia em cada sala.</li>
-          <li>Cada sala poderá ser reservada por apenas um aluno ou grupo por horário.</li>
-          <li>A reserva será válida somente após a confirmação no sistema.</li>
-          <li>Utilize a sala exclusivamente durante o período reservado.</li>
-          <li>Não ocupe uma sala sem realizar a reserva previamente.</li>
-          <li>Após 10 minutos de atraso, a reserva poderá ser cancelada automaticamente.</li>
-          <li>Mantenha o ambiente limpo, organizado e nas mesmas condições em que foi encontrado.</li>
-          <li>Preserve móveis, equipamentos e demais materiais disponíveis.</li>
-          <li>Não retire ou movimente itens e equipamentos para fora da sala.</li>
-          <li>Respeite a capacidade da sala e as normas de convivência da instituição.</li>
-          <li>Use a sala somente para finalidade acadêmica e institucional. Não é permitido comer ou dormir.</li>
-          <li>A instituição poderá cancelar, alterar ou bloquear reservas por necessidades operacionais.</li>
-        </ol>
-      </aside>
+      <section class="student-lookup wz-lookup" id="consultar" aria-labelledby="lookupTitle">
+        <h2 id="lookupTitle">Consultar minhas reservas</h2>
+        <p>Informe seu RA para ver suas reservas e baixar o comprovante. O responsável pode alterar ou cancelar até o início do horário reservado.</p>
+        <form id="reservationLookupForm" class="reservation-lookup-form" novalidate>
+          <label><span>RA com 9 números</span><input id="lookupRa" type="text" inputmode="numeric" pattern="[0-9]{9}" minlength="9" maxlength="9" required placeholder="000000000" autocomplete="off"></label>
+          <button class="primary-button" type="submit" id="lookupButton">Consultar</button>
+        </form>
+        <p class="form-error" id="lookupError" hidden></p>
+        <div id="lookupResults" aria-live="polite"></div>
+      </section>
     </div>
   </main>
-
-  <dialog class="reservation-dialog availability-dialog" id="availabilityDialog">
-    <div class="dialog-header">
-      <div>
-        <span class="dialog-kicker">Disponibilidade em tempo real</span>
-        <h2>Escolha uma sala e horário</h2>
-        <p class="dialog-subtitle">Consulte os horários vagos e selecione o espaço para sua reserva</p>
-      </div>
-      <button class="icon-button" id="closeAvailability" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    </div>
-    <div class="availability-toolbar">
-      <div class="availability-search-box">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input type="search" id="availabilitySearch" placeholder="Buscar sala por nome...">
-      </div>
-      <div class="availability-shift-filters" role="group" aria-label="Filtrar turnos">
-        <button type="button" class="avail-filter-pill active" data-avail-shift="all">Todos os turnos</button>
-        <button type="button" class="avail-filter-pill" data-avail-shift="morning">🌅 Manhã (08h–12h)</button>
-        <button type="button" class="avail-filter-pill" data-avail-shift="afternoon">☀️ Tarde (12h–17h)</button>
-      </div>
-    </div>
-    <div class="availability-meta-bar" id="availabilityMetaBar">
-      <span id="availabilityDateInfo">Quinta-feira, 29 de setembro</span>
-      <span id="availabilityStatsInfo">13 salas disponíveis</span>
-    </div>
-    <div class="availability-body" id="availabilityBody"></div>
-  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="ensalamento-data.js"></script>
+  <script src="assets/pdf-lib.min.js"></script>
+  <script src="receipt.js"></script>
+  <script src="booking-policy.js"></script>
   <script src="aluno.js"></script>
 </body>
 </html>
