@@ -23,7 +23,6 @@
         <a class="student-access-button" href="aluno.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;">Fazer uma reserva (Portal do Aluno) →</a>
       </div>
       <form class="login-card" id="loginForm">
-        <img class="login-card-logo" src="assets/fms-logo.png" alt="Faculdade Medicina do Sertão">
         <div><span class="dialog-kicker">Área administrativa</span><h2>Acesse o painel</h2><p>Entre com suas credenciais para gerenciar salas e reservas.</p></div>
         <label><span>Usuário</span><input id="loginUser" autocomplete="username" required placeholder="Digite seu usuário"></label>
         <label><span>Senha</span><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Digite sua senha"></label>
@@ -34,41 +33,57 @@
   </section>
 
   <div class="app-shell" id="adminApp" hidden>
-    <aside class="sidebar" id="sidebar">
-      <div class="brand"><img class="fms-logo fms-logo-sidebar" src="assets/fms-logo.png" alt="Faculdade Medicina do Sertão"><span class="brand-product"><strong>Gestão de Salas</strong><small>Painel administrativo</small></span></div>
+    <button class="mobile-nav-backdrop" id="mobileNavBackdrop" type="button" aria-label="Fechar menu" hidden></button>
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <button class="icon-button mobile-nav-close" id="closeMobileMenu" type="button" aria-label="Fechar menu"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="sidebar-brand">
+        <span class="brand-mark"><img src="assets/fms-logo.png" alt="Faculdade Medicina do Sertão"></span>
+        <span class="brand-text"><strong>Gestão de Salas</strong><small>Medicina do Sertão</small></span>
+        <button class="sidebar-collapse" id="sidebarCollapse" type="button" aria-label="Recolher menu" aria-pressed="false" title="Recolher menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM9 4v16M15.5 10 13.5 12l2 2"/></svg></button>
+      </div>
 
       <nav class="sidebar-nav" aria-label="Navegação principal">
-        <button class="nav-item active" type="button" data-view="dashboard">
-          <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
-          Visão geral
-        </button>
-        <button class="nav-item" type="button" data-view="reservations">
-          <svg viewBox="0 0 24 24"><path d="M6 3v3M18 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="m8 14 2.2 2.2L16 11"/></svg>
-          Reservas
-        </button>
-        <button class="nav-item" type="button" data-view="rooms">
-          <svg viewBox="0 0 24 24"><path d="M4 20V7l8-4 8 4v13M9 20v-5h6v5M8 9h1M15 9h1"/></svg>
-          Gerenciar salas
-        </button>
-        <button class="nav-item" type="button" data-view="users">
-          <svg viewBox="0 0 24 24"><path d="M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 21a7 7 0 0 1 14 0M18 8v6M15 11h6"/></svg>
-          Gerenciar usuários
-        </button>
-        <a class="nav-item" href="aluno.html" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 21a7 7 0 0 1 14 0"/></svg>
-          Portal do aluno ↗
-        </a>
+        <div class="nav-group">
+          <span class="nav-group-label">Operação</span>
+          <button class="nav-item active" type="button" data-view="dashboard" title="Visão geral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span class="nav-label">Visão geral</span></button>
+          <button class="nav-item" type="button" data-view="reservations" title="Reservas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v3M18 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="m8 14 2.2 2.2L16 11"/></svg><span class="nav-label">Reservas</span></button>
+          <button class="nav-item" type="button" data-view="reports" title="Relatórios" data-admin-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18h17M8 16v-4M13 16V7M18 16v-9"/></svg><span class="nav-label">Relatórios</span></button>
+        </div>
+        <div class="nav-group" data-admin-only>
+          <span class="nav-group-label">Cadastros</span>
+          <button class="nav-item" type="button" data-view="rooms" title="Salas" data-admin-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V7l8-4 8 4v13M9 20v-5h6v5M8 9h1M15 9h1"/></svg><span class="nav-label">Salas</span></button>
+          <button class="nav-item" type="button" data-view="users" title="Usuários" data-admin-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M16 4.5a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3"/></svg><span class="nav-label">Usuários</span></button>
+          <button class="nav-item" type="button" data-view="students" title="RAs de alunos" data-admin-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM7 15a2.5 2.5 0 0 1 5 0M9.5 11.5a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5ZM14.5 10h3.5M14.5 13.5h3.5"/></svg><span class="nav-label">RAs de alunos</span></button>
+          <button class="nav-item" type="button" data-view="calendar" title="Bloqueios" data-admin-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v3M18 3v3M4 8h16M5 5h14v15H5zM9.5 12.5l5 5M14.5 12.5l-5 5"/></svg><span class="nav-label">Bloqueios</span></button>
+        </div>
+        <div class="nav-group" data-admin-only>
+          <span class="nav-group-label">Sistema</span>
+          <button class="nav-item" type="button" data-view="audit" title="Histórico" data-admin-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg><span class="nav-label">Histórico</span></button>
+        </div>
       </nav>
 
+      <a class="sidebar-portal" href="aluno.html" target="_blank" rel="noopener" title="Portal do aluno (abre em nova aba)">
+        <span class="sidebar-portal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5ZM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span>
+        <span class="sidebar-portal-text"><strong>Portal do aluno</strong><small>Abrir em nova aba</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </a>
+
       <div class="sidebar-footer">
-        <div class="admin-avatar" id="currentUserAvatar">AD</div>
-        <div><strong id="currentUserName">Administrador</strong><small id="currentUserRole">Acesso geral</small></div>
+        <div class="user-menu" id="userMenu" role="menu" aria-label="Minha conta" hidden>
+          <button class="user-menu-item" id="changePasswordButton" type="button" role="menuitem" aria-haspopup="dialog" aria-controls="passwordDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg>Alterar senha</button>
+          <button class="user-menu-item danger" id="sidebarLogout" type="button" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></svg>Sair do painel</button>
+        </div>
+        <button class="user-chip" id="userMenuButton" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="userMenu" title="Minha conta">
+          <span class="admin-avatar" id="currentUserAvatar">AD</span>
+          <span class="user-chip-text"><strong id="currentUserName">Administrador</strong><small id="currentUserRole">Acesso geral</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg>
+        </button>
       </div>
     </aside>
 
     <main class="main-content">
       <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-expanded="false">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">
           <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
         <img class="topbar-logo" src="assets/fms-logo.png" alt="Faculdade Medicina do Sertão">
@@ -76,61 +91,87 @@
           <p id="todayLabel"></p>
           <h1 id="pageTitle">Visão geral das salas</h1>
         </div>
-        <button class="primary-button" id="newReservationButton" type="button">
+        <button class="primary-button" id="newReservationButton" type="button" aria-label="Nova reserva">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
           Nova reserva
         </button>
+        <button class="notification-trigger" id="notificationsButton" type="button" aria-label="Notificações de reservas" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-count" id="notificationCount" hidden>0</span></button>
         <button class="topbar-logout" id="logoutButton" type="button" title="Sair do painel" aria-label="Sair do painel"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></svg></button>
       </header>
 
       <section id="dashboardView" class="view active" aria-labelledby="pageTitle">
-        <div class="filters-panel">
-          <label class="date-control">
-            <span>Data da consulta</span>
-            <input type="date" id="selectedDate">
-          </label>
-          <div class="status-summary" aria-label="Resumo de disponibilidade">
-            <div><span class="summary-icon available"><svg viewBox="0 0 24 24"><path d="m7 12 3 3 7-7"/></svg></span><span><strong id="availableCount">0</strong><small>salas disponíveis</small></span></div>
-            <div><span class="summary-icon occupied"><svg viewBox="0 0 24 24"><path d="M12 8v4l2.5 2.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/></svg></span><span><strong id="occupiedCount">0</strong><small>com reservas</small></span></div>
-            <div><span class="summary-icon total"><svg viewBox="0 0 24 24"><path d="M4 20V7l8-4 8 4v13M9 20v-5h6v5M8 9h1M15 9h1M8 12h1M15 12h1"/></svg></span><span><strong>13</strong><small>salas no total</small></span></div>
+        <div class="dx-head">
+          <div>
+            <h2 class="dx-greeting" id="greetingTitle">Olá</h2>
+            <p class="dx-lead" id="heroSub"></p>
+          </div>
+          <div class="dx-date" role="group" aria-label="Data da consulta">
+            <button class="dx-date-btn" id="datePrevious" type="button" aria-label="Dia anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <label class="dx-date-picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg><span class="sr-only">Data da consulta</span><input type="date" id="selectedDate"></label>
+            <button class="dx-date-btn" id="dateNext" type="button" aria-label="Próximo dia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="dx-today" id="dateToday" type="button">Hoje</button>
           </div>
         </div>
 
-        <section class="student-access-panel" aria-labelledby="studentAccessTitle">
-          <div class="student-access-copy">
-            <span class="dialog-kicker">Acesso rápido</span>
-            <h2 id="studentAccessTitle">QR Code do Portal do Aluno</h2>
-            <p>Mostre este código em uma tela ou imprima para os alunos consultarem horários e fazerem reservas pelo celular.</p>
-            <div class="student-portal-address">
-              <input id="studentPortalUrl" type="text" readonly aria-label="Endereço do Portal do Aluno">
-              <button class="secondary-button" id="copyStudentPortal" type="button">Copiar link</button>
-            </div>
-            <div class="student-access-actions">
-              <a class="primary-button" href="/aluno" target="_blank" rel="noopener">Abrir Portal do Aluno ↗</a>
-              <a class="secondary-button" href="/api/qr?download=1" download="cartaz-reserva-sala.svg">Baixar arte com QR Code</a>
-            </div>
-          </div>
-          <div class="student-qr-card">
-            <img id="studentQrCode" src="/api/qr" alt="QR Code para acessar o Portal do Aluno">
-            <small>Aponte a câmera do celular</small>
-          </div>
-        </section>
-
-        <div class="section-heading">
-          <div><h2>Salas de aula</h2><p>Selecione uma sala para consultar os horários do dia.</p></div>
-          <div class="heading-actions"><div class="legend"><span><i class="dot green"></i>Disponível agora</span><span><i class="dot red"></i>Em uso agora</span></div><div class="view-switch" aria-label="Formato de exibição"><button class="active" type="button" data-layout="grid" aria-label="Exibir cards"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button><button type="button" data-layout="list" aria-label="Exibir lista"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div></div>
+        <div class="dx-stats">
+          <article class="dx-stat"><span class="dx-stat-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16M2 21h20M13 12h.01M17 7h3v14"/></svg></span><div><span class="dx-stat-label" id="kpiFreeLabel">Livres agora</span><strong><span id="availableCount">0</span><small id="kpiFreeTotal"></small></strong></div></article>
+          <article class="dx-stat"><span class="dx-stat-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><span class="dx-stat-label" id="kpiBusyLabel">Em uso agora</span><strong id="kpiBusy">0</strong></div></article>
+          <article class="dx-stat"><span class="dx-stat-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="m9 14 2 2 4-4"/></svg></span><div><span class="dx-stat-label">Reservas no dia</span><strong><span id="kpiBookings">0</span><small id="kpiBookingsHint"></small></strong></div></article>
+          <article class="dx-stat"><span class="dx-ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="dx-ring-track"/><circle cx="18" cy="18" r="15.5" class="dx-ring-value" id="kpiUsageRing" pathLength="100" stroke-dasharray="0 100"/></svg></span><div><span class="dx-stat-label">Ocupação do dia</span><strong id="kpiUsage">0%</strong></div></article>
         </div>
-        <div class="rooms-grid" id="roomsGrid"></div>
-        <div class="rooms-list" id="roomsList" hidden></div>
+
+        <div class="dx-grid">
+          <section class="dx-card dx-rooms" aria-labelledby="roomsCardTitle">
+            <header class="dx-card-head">
+              <div><h2 id="roomsCardTitle">Status das salas</h2><p class="dx-card-sub">Selecione uma sala para ver os horários do dia.</p></div>
+              <div class="dx-switch" role="group" aria-label="Formato de exibição">
+                <button type="button" data-layout="board" aria-pressed="true">Cards</button>
+                <button type="button" data-layout="timeline" aria-pressed="false">Linha do tempo</button>
+              </div>
+            </header>
+            <div class="dx-tabs" id="roomFilters" role="group" aria-label="Filtrar salas"></div>
+            <div class="rc-grid" id="roomsBoard"></div>
+            <div class="timeline-legend" data-legend="timeline" hidden><span class="timeline-hint">Passe o mouse num horário livre e clique para reservar.</span><span class="timeline-keys"><span><i class="key-dot student"></i>Aluno</span><span><i class="key-dot admin"></i>Administração</span><span><i class="key-dot institutional"></i>Grade acadêmica</span></span></div>
+            <div class="room-timeline" id="roomsTimeline" role="region" aria-label="Linha do tempo das salas" hidden></div>
+            <div class="rooms-grid" id="roomsGrid" hidden></div>
+            <div class="rooms-list" id="roomsList" hidden></div>
+          </section>
+
+          <aside class="dx-side">
+            <section class="dx-card" aria-labelledby="agendaTitle">
+              <header class="dx-card-head compact"><h2 id="agendaTitle">Próximas reservas</h2><span class="dx-count" id="agendaCount"></span></header>
+              <ol class="dx-agenda" id="agendaList"></ol>
+              <button class="dx-link" id="openAllReservations" type="button">Ver todas as reservas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </section>
+            <section class="dx-card dx-portal" aria-labelledby="studentAccessTitle">
+              <img id="studentQrCode" src="/api/qr" alt="QR Code para acessar o Portal do Aluno">
+              <div>
+                <h2 id="studentAccessTitle">Portal do aluno</h2>
+                <p>Alunos reservam pelo celular lendo este QR Code.</p>
+                <input id="studentPortalUrl" class="sr-only" type="text" readonly aria-label="Endereço do Portal do Aluno" tabindex="-1">
+                <div class="dx-portal-actions">
+                  <button class="dx-pill-btn" id="copyStudentPortal" type="button">Copiar link</button>
+                  <a class="dx-pill-btn" href="/api/qr?download=1" download="cartaz-reserva-sala.svg">Cartaz</a>
+                  <a class="dx-pill-btn" href="/aluno" target="_blank" rel="noopener">Abrir ↗</a>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
       </section>
 
       <section id="reservationsView" class="view" aria-labelledby="reservationsHeading">
         <div class="reservations-header">
-          <div><h2 id="reservationsHeading">Todas as reservas</h2><p>Acompanhe e gerencie os agendamentos cadastrados.</p></div>
+          <div><h2 id="reservationsHeading" class="sr-only">Todas as reservas</h2><p>Acompanhe e gerencie os agendamentos cadastrados.</p></div>
+        </div>
+        <div class="table-toolbar">
           <label class="search-control">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <input type="search" id="reservationSearch" placeholder="Buscar por sala, nome, RA ou e-mail">
+            <input type="search" id="reservationSearch" placeholder="Buscar por sala, nome, RA ou e-mail" aria-label="Buscar reservas">
           </label>
+          <label class="toolbar-select"><span>Período</span><select id="reservationPeriod"><option value="upcoming">Hoje e próximas</option><option value="today">Somente hoje</option><option value="past">Anteriores</option><option value="all">Todas</option></select></label>
+          <label class="toolbar-select"><span>Origem</span><select id="reservationOriginFilter"><option value="">Todas</option><option value="student">Portal do aluno</option><option value="admin">Administração</option><option value="institutional">Grade acadêmica</option></select></label>
+          <span class="table-count" id="reservationCount" role="status" aria-live="polite"></span>
         </div>
         <div class="reservations-cards" id="reservationsCards"></div>
         <div class="table-card reservation-empty-card">
@@ -141,9 +182,41 @@
         </div>
       </section>
 
+      <section id="reportsView" class="view reports-view" aria-labelledby="reportsHeading">
+        <div class="report-heading">
+          <div><h2 id="reportsHeading" class="sr-only">Relatórios das salas</h2><p>Entenda a demanda, encontre os períodos de pico e acompanhe os agendamentos.</p></div>
+          <div class="report-actions"><button class="secondary-button" type="button" id="reportRefresh">Atualizar dados</button><button class="primary-button" type="button" id="reportExport" disabled>Exportar PDF</button></div>
+        </div>
+        <div class="report-filters">
+          <label><span>Período</span><select id="reportPreset"><option value="month">Mês atual até hoje</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="365">Últimos 365 dias</option><option value="custom">Personalizado</option></select></label>
+          <label><span>Data inicial</span><input type="date" id="reportStart" required></label>
+          <label><span>Data final</span><input type="date" id="reportEnd" required></label>
+          <label><span>Sala</span><select id="reportRoom"><option value="">Todas as salas</option></select></label>
+          <label><span>Origem</span><select id="reportOrigin"><option value="">Todas as origens</option><option value="student">Portal do aluno</option><option value="admin">Administração</option><option value="institutional">Grade acadêmica</option></select></label>
+          <label class="report-check"><input id="reportIncludeDetails" type="checkbox" checked><span>Incluir todas as reservas filtradas no PDF</span></label>
+        </div>
+        <p id="reportStatus" class="report-status" role="status" aria-live="polite">Atualize os dados para consultar os relatórios.</p>
+        <p id="reportError" class="form-error" role="alert" hidden></p>
+        <div id="reportContent" hidden>
+          <div class="report-notice">Indicadores de <strong>uso agendado</strong>, com base nas reservas registradas. A presença dos participantes e a realização das atividades não são confirmadas por estes dados.</div>
+          <div id="reportSummary" class="report-summary"></div>
+          <p id="reportComparison" class="report-status"></p>
+          <div id="reportEmpty" class="report-panel report-empty" hidden><h3>Nenhuma reserva neste período</h3><p>Experimente outras datas, sala ou origem para ampliar sua consulta.</p></div>
+          <div id="reportHighlights" class="report-highlights"></div>
+          <div class="report-section-title"><div><span class="dialog-kicker">O ritmo dos agendamentos</span><h3>Demanda em perspectiva</h3></div><span>Os gráficos acompanham os filtros selecionados</span></div>
+          <div id="reportVisuals" class="report-visual-grid"></div>
+          <article class="report-panel">
+            <h3>Reservas do período</h3><p>Lista por data e horário, com 20 reservas por página. O PDF pode incluir a lista inteira.</p>
+            <div class="report-table-scroll" tabindex="0" role="region" aria-label="Reservas do período, role horizontalmente para consultar todas as colunas"><table class="report-table"><thead><tr><th scope="col">Data</th><th scope="col">Sala</th><th scope="col">Horário</th><th scope="col">Origem</th><th scope="col">Duração</th></tr></thead><tbody id="reportDetailsBody"></tbody></table></div>
+            <div class="report-pagination"><span id="reportPage" role="status"></span><div><button id="reportPrevious" class="secondary-button" type="button">Anterior</button><button id="reportNext" class="secondary-button" type="button">Próxima</button></div></div>
+          </article>
+          <details class="report-panel report-methodology"><summary>Como os indicadores são calculados</summary><ul id="reportMethodology"></ul><p id="reportInvalid"></p></details>
+        </div>
+      </section>
+
       <section id="roomsView" class="view" aria-labelledby="roomsHeading">
         <div class="reservations-header">
-          <div><h2 id="roomsHeading">Gerenciar salas</h2><p>Adicione, edite, bloqueie ou remova os espaços disponíveis.</p></div>
+          <div><h2 id="roomsHeading" class="sr-only">Gerenciar salas</h2><p>Adicione, edite, bloqueie ou remova os espaços disponíveis.</p></div>
           <button class="primary-button" id="addRoomButton" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adicionar sala</button>
         </div>
         <div class="management-grid" id="managementGrid"></div>
@@ -151,7 +224,7 @@
 
       <section id="usersView" class="view" aria-labelledby="usersHeading">
         <div class="reservations-header">
-          <div><h2 id="usersHeading">Gerenciar usuários</h2><p>Cadastre, edite ou remova os usuários autorizados.</p></div>
+          <div><h2 id="usersHeading" class="sr-only">Gerenciar usuários</h2><p>Cadastre, edite ou remova os usuários autorizados.</p></div>
           <div class="heading-actions users-actions">
             <label class="search-control">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -165,33 +238,91 @@
           <div class="empty-state"><h3>Nenhum usuário encontrado</h3><p>Cadastre um usuário ou altere sua busca.</p></div>
         </div>
       </section>
+      <section id="studentsView" class="view" aria-labelledby="studentsHeading">
+        <div class="view-heading"><div><h2 id="studentsHeading" class="sr-only">Cadastro de RAs</h2><p>Todos os RAs informados na reserva devem estar cadastrados e ativos. Limite de 2 horas por aluno por dia, em qualquer sala.</p></div></div>
+        <div class="booking-management-layout">
+          <form id="studentRegistryForm" class="booking-panel" novalidate>
+            <h3>Adicionar RAs</h3>
+            <label><span>RA ou lista de RAs</span><textarea id="registryRas" rows="7" maxlength="12000" placeholder="Digite um RA por linha" required aria-describedby="registryHelp"></textarea></label>
+            <p class="booking-help" id="registryHelp">Use exatamente 9 números por RA. Cole até 1000 RAs por vez; os já cadastrados serão preservados.</p>
+            <label><span>Nome do aluno (opcional, para um único RA)</span><input id="registryName" maxlength="120" autocomplete="off" placeholder="Nome do aluno"></label>
+            <p class="form-error" id="registryError" role="alert" hidden></p>
+            <button class="primary-button" id="registrySubmit" type="submit">Cadastrar RAs</button>
+          </form>
+          <div class="booking-panel">
+            <h3>Alunos cadastrados</h3><p class="booking-help" id="registryCount" aria-live="polite">Carregando...</p>
+            <label><span>Buscar RA ou nome</span><input id="registrySearch" type="search" placeholder="Buscar no cadastro"></label>
+            <p class="form-error" id="registryLoadError" role="alert" hidden></p>
+            <button type="button" class="secondary-button" id="registryReload">Atualizar cadastro</button>
+            <div id="registryList" class="registry-list"></div>
+            <div class="registry-pagination"><button type="button" class="secondary-button" id="registryPrevious">Anterior</button><span id="registryPage" aria-live="polite"></span><button type="button" class="secondary-button" id="registryNext">Próxima</button></div>
+          </div>
+        </div>
+      </section>
+      <section id="calendarView" class="view" aria-labelledby="calendarHeading">
+        <div class="view-heading"><div><h2 id="calendarHeading" class="sr-only">Calendário de bloqueios</h2><p>Selecione uma data para impedir novas reservas em todas as salas. Sábados e domingos já ficam bloqueados automaticamente.</p></div></div>
+        <div class="booking-management-layout calendar-layout">
+          <div class="booking-panel">
+            <div class="booking-calendar-toolbar"><button type="button" class="secondary-button" id="calendarPrevious" aria-label="Mês anterior">←</button><h3 id="calendarMonth" aria-live="polite"></h3><button type="button" class="secondary-button" id="calendarNext" aria-label="Próximo mês">→</button></div>
+            <div class="booking-calendar-weekdays" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+            <div id="bookingCalendar" class="booking-calendar-grid" aria-label="Datas para bloqueio"></div>
+            <p class="booking-help">Azul: data selecionada · Vermelho: data bloqueada · Cinza: fim de semana ou data passada.</p>
+            <button type="button" class="secondary-button" id="calendarToday">Voltar para hoje</button>
+            <p class="form-error" id="calendarLoadError" role="alert" hidden></p>
+            <button type="button" class="secondary-button" id="calendarReload">Atualizar calendário</button>
+          </div>
+          <form id="calendarBlockForm" class="booking-panel" novalidate>
+            <h3 id="calendarSelectedDate"></h3><p id="calendarDayStatus" class="booking-help" aria-live="polite"></p>
+            <label><span>Motivo do bloqueio (opcional)</span><input id="calendarReason" maxlength="200" placeholder="Ex.: manutenção, evento ou feriado"></label>
+            <p class="booking-help">O bloqueio impede novos agendamentos. Reservas já confirmadas são mantidas; consulte-as na página Reservas.</p>
+            <p class="form-error" id="calendarError" role="alert" hidden></p>
+            <button class="primary-button" id="calendarBlock" type="submit">Bloquear este dia</button>
+            <button class="secondary-button" id="calendarUnblock" type="button" hidden>Desbloquear este dia</button>
+            <h3 class="booking-subheading">Próximas datas bloqueadas</h3><div id="blockedDatesList" class="registry-list"></div>
+          </form>
+        </div>
+      </section>
+      <section id="auditView" class="view" aria-labelledby="pageTitle"><div class="view-heading"><div><h2 class="sr-only">Histórico de alterações</h2><p>Quem criou, alterou ou cancelou reservas e cadastros. Últimas 200 alterações.</p></div></div><div id="auditList" class="audit-list"></div></section>
     </main>
   </div>
 
   <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
   <aside class="schedule-drawer" id="scheduleDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
-    <header class="drawer-header">
-      <div>
-        <span class="drawer-eyebrow" id="drawerDate"></span>
-        <h2 id="drawerTitle">Sala</h2>
-        <p id="drawerSubtitle"></p>
+    <header class="drawer-header sd-header">
+      <div class="sd-top">
+        <span class="sd-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V7l8-4 8 4v13M9 20v-5h6v5M8 9h1M15 9h1M8 12h1M15 12h1"/></svg></span>
+        <div class="sd-title">
+          <h2 id="drawerTitle">Sala</h2>
+          <p id="drawerSubtitle"></p>
+        </div>
+        <button class="sd-close" id="closeDrawer" type="button" aria-label="Fechar horários"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
-      <button class="icon-button" id="closeDrawer" aria-label="Fechar horários"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="sd-date" role="group" aria-label="Dia exibido">
+        <button class="sd-date-btn" id="drawerPrevDay" type="button" aria-label="Dia anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        <span class="sd-date-label" id="drawerDate"></span>
+        <button class="sd-date-btn" id="drawerNextDay" type="button" aria-label="Próximo dia"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <div class="sd-stats" id="drawerStats"></div>
+      <div class="sd-day" id="drawerDayBar" aria-hidden="true"></div>
     </header>
-    <div class="drawer-body">
-      <div class="drawer-legend"><span><i class="dot green"></i>Livre</span><span><i class="dot red"></i>Ocupado / Reservado</span></div>
-      <div class="time-slots" id="timeSlots"></div>
+    <div class="drawer-body sd-body">
+      <ol class="sd-agenda time-slots" id="timeSlots"></ol>
     </div>
+    <footer class="sd-footer">
+      <button class="primary-button sd-new" id="drawerNewReservation" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nova reserva nesta sala</button>
+    </footer>
   </aside>
 
   <dialog class="reservation-dialog" id="reservationDialog">
     <form method="dialog" id="reservationForm" novalidate>
       <header class="dialog-header">
         <div><span class="dialog-kicker" id="dialogKicker">Novo agendamento</span><h2 id="dialogTitle">Reservar sala</h2></div>
-        <button class="icon-button" value="cancel" formnovalidate aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </header>
       <div class="dialog-body">
         <input type="hidden" id="reservationId">
+        <label><span>Tipo de agendamento</span><select id="reservationOrigin"><option value="admin">Reserva administrativa</option><option value="institutional">Ensalamento institucional</option><option value="student" hidden>Reserva de aluno</option></select></label>
+        <label id="reservationSourceField" hidden><span>Referência institucional (opcional)</span><input id="reservationSource" maxlength="120" placeholder="Turma, disciplina ou programação"></label>
         <div class="form-grid two-columns">
           <label><span>Sala</span><select id="reservationRoom" required></select></label>
           <label><span>Data</span><input type="date" id="reservationDate" required></label>
@@ -269,7 +400,7 @@
         </div>
         <label><span>Nome completo</span><input type="text" id="reservationName" placeholder="Ex.: Amanda Karla Marques de Sousa" required maxlength="120"></label>
         <div class="form-grid two-columns">
-          <label><span>RA</span><input type="text" id="reservationRa" placeholder="Ex.: 14000071" required maxlength="30"></label>
+          <label><span>RA</span><input type="text" id="reservationRa" placeholder="Ex.: 014000071" required maxlength="30"></label>
           <label><span>E-mail</span><input type="email" id="reservationEmail" placeholder="nome@instituicao.com.br" required maxlength="140"></label>
         </div>
         <p class="form-error" id="formError" role="alert" hidden></p>
@@ -277,7 +408,7 @@
       <footer class="dialog-footer">
         <button class="secondary-button danger-button" type="button" id="deleteReservationButton" hidden>Cancelar reserva</button>
         <span class="footer-spacer"></span>
-        <button class="secondary-button" value="cancel" formnovalidate>Voltar</button>
+        <button class="secondary-button" type="button" data-close-dialog>Voltar</button>
         <button class="primary-button" type="submit" id="saveReservationButton">Confirmar reserva</button>
       </footer>
     </form>
@@ -285,24 +416,39 @@
 
   <dialog class="reservation-dialog room-dialog" id="roomDialog">
     <form method="dialog" id="roomForm" novalidate>
-      <header class="dialog-header"><div><span class="dialog-kicker" id="roomDialogKicker">Nova sala</span><h2 id="roomDialogTitle">Adicionar sala</h2></div><button class="icon-button" value="cancel" formnovalidate aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+      <header class="dialog-header"><div><span class="dialog-kicker" id="roomDialogKicker">Nova sala</span><h2 id="roomDialogTitle">Adicionar sala</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
       <div class="dialog-body">
         <input type="hidden" id="roomId">
         <label><span>Nome da sala</span><input id="roomName" required maxlength="60" placeholder="Ex.: Sala 14"></label>
         <div class="form-grid two-columns"><label><span>Capacidade</span><input id="roomCapacity" type="number" min="1" max="500" required></label><label><span>Status</span><select id="roomStatus"><option value="active">Disponível para reservas</option><option value="blocked">Bloqueada</option></select></label></div>
         <p class="form-error" id="roomFormError" hidden></p>
       </div>
-      <footer class="dialog-footer"><button class="secondary-button danger-button" type="button" id="deleteRoomButton" hidden>Remover sala</button><span class="footer-spacer"></span><button class="secondary-button" value="cancel" formnovalidate>Voltar</button><button class="primary-button" type="submit">Salvar sala</button></footer>
+      <footer class="dialog-footer"><button class="secondary-button danger-button" type="button" id="deleteRoomButton" hidden>Remover sala</button><span class="footer-spacer"></span><button class="secondary-button" type="button" data-close-dialog>Voltar</button><button class="primary-button" type="submit">Salvar sala</button></footer>
+    </form>
+  </dialog>
+
+  <dialog class="reservation-dialog room-dialog" id="passwordDialog" aria-labelledby="passwordDialogTitle">
+    <form id="passwordForm" novalidate>
+      <header class="dialog-header"><div><span class="dialog-kicker">Minha conta</span><h2 id="passwordDialogTitle">Alterar senha</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+      <div class="dialog-body">
+        <label><span>Senha atual</span><input id="currentPassword" type="password" autocomplete="current-password" maxlength="200" required></label>
+        <label><span>Nova senha</span><input id="newPassword" type="password" autocomplete="new-password" minlength="3" maxlength="200" aria-describedby="passwordHelp" required></label>
+        <small id="passwordHelp">Use entre 3 e 200 caracteres.</small>
+        <label><span>Confirmar nova senha</span><input id="confirmPassword" type="password" autocomplete="new-password" minlength="3" maxlength="200" required></label>
+        <p class="form-error" id="passwordFormError" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-footer"><span class="footer-spacer"></span><button class="secondary-button" type="button" data-close-dialog>Cancelar</button><button class="primary-button" type="submit">Salvar senha</button></footer>
     </form>
   </dialog>
 
   <dialog class="reservation-dialog room-dialog" id="userDialog">
     <form method="dialog" id="userForm" novalidate>
-      <header class="dialog-header"><div><span class="dialog-kicker" id="userDialogKicker">Novo usuário</span><h2 id="userDialogTitle">Adicionar usuário</h2></div><button class="icon-button" value="cancel" formnovalidate aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+      <header class="dialog-header"><div><span class="dialog-kicker" id="userDialogKicker">Novo usuário</span><h2 id="userDialogTitle">Adicionar usuário</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
       <div class="dialog-body">
         <input type="hidden" id="userId">
         <label><span>Nome completo</span><input id="userName" required maxlength="120" placeholder="Digite o nome completo"></label>
-        <div class="form-grid two-columns"><label><span>Login</span><input id="userLogin" required maxlength="60" placeholder="Digite o login"></label><label><span>RA</span><input id="userRa" required maxlength="30" placeholder="Digite o RA"></label></div>
+        <div class="form-grid two-columns"><label><span>Login</span><input id="userLogin" required maxlength="60" placeholder="Digite o login"></label><label><span>RA (opcional)</span><input id="userRa" maxlength="30" placeholder="Digite o RA"></label></div>
+        <label><span>Perfil de acesso</span><select id="userRole"><option value="operator">Operador — reservas e notificações</option><option value="admin">Administrador — acesso completo</option></select></label>
         <label>
           <span id="userPasswordLabel">Senha de acesso *</span>
           <input id="userPassword" type="password" maxlength="60" placeholder="Digite a senha" autocomplete="new-password">
@@ -310,7 +456,7 @@
         </label>
         <p class="form-error" id="userFormError" hidden></p>
       </div>
-      <footer class="dialog-footer"><button class="secondary-button danger-button" type="button" id="deleteUserButton" hidden>Remover usuário</button><span class="footer-spacer"></span><button class="secondary-button" value="cancel" formnovalidate>Voltar</button><button class="primary-button" type="submit">Salvar usuário</button></footer>
+      <footer class="dialog-footer"><button class="secondary-button danger-button" type="button" id="deleteUserButton" hidden>Remover usuário</button><span class="footer-spacer"></span><button class="secondary-button" type="button" data-close-dialog>Voltar</button><button class="primary-button" type="submit">Salvar usuário</button></footer>
     </form>
   </dialog>
 
@@ -330,8 +476,18 @@
     </footer>
   </dialog>
 
+  <dialog class="reservation-dialog notifications-dialog" id="notificationsDialog" aria-labelledby="notificationsTitle">
+    <header class="dialog-header"><div><span class="dialog-kicker">Acompanhe os agendamentos</span><h2 id="notificationsTitle">Notificações de reservas</h2><p class="notification-help">Atualizadas a cada 15 segundos enquanto o painel está aberto.</p></div><button class="icon-button" type="button" data-close-dialog aria-label="Fechar notificações">×</button></header>
+    <div class="notification-toolbar"><span id="notificationSummary" role="status">Carregando notificações...</span><button class="secondary-button" type="button" id="markNotificationsRead">Marcar todas como lidas</button></div>
+    <div class="notifications-list" id="notificationsList"></div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="ensalamento-data.js"></script>
+  <script src="booking-policy.js"></script>
+  <script src="admin-booking.js"></script>
+  <script src="reservation-clock.js"></script>
+  <script src="assets/pdf-lib.min.js"></script>
+  <script src="reports.js"></script>
   <script src="app2.js"></script>
 </body>
 </html>
