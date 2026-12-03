@@ -1,68 +1,14 @@
-const { put, list } = require('@vercel/blob');
-const fs = require('fs');
-const path = require('path');
-const { requireAuth } = require('./_auth');
+const { readCollection, writeCollection, withDatabase } = require('./_database');
+const { requireAdmin } = require('./_auth');
 const { hashPassword } = require('./_password');
+const { randomUUID } = require('node:crypto');
+const { text } = require('./_validation');
 
-const BLOB_PATH = 'database/users.json';
-const LOCAL_PATH = path.join(process.cwd(), 'data', 'users.json');
 
-async function readUsers() {
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
-    try {
-      const { blobs } = await list({ prefix: BLOB_PATH });
-      if (blobs && blobs.length > 0) {
-        const response = await fetch(`${blobs[0].url}?t=${Date.now()}`);
-        if (response.ok) {
-          const data = await response.json();
-          if (Array.isArray(data)) return data;
-        }
-      }
-      return [];
-    } catch (err) {
-      console.error('Error reading users from Vercel Blob:', err);
-    }
-  }
+async function readUsers() { return readCollection('users'); }
+async function writeUsers(data) { return writeCollection('users', data); }
 
-  try {
-    if (fs.existsSync(LOCAL_PATH)) {
-      const content = fs.readFileSync(LOCAL_PATH, 'utf-8');
-      return JSON.parse(content);
-    }
-  } catch (err) {
-    console.error('Error reading users from local file:', err);
-  }
-
-  return [];
-}
-
-async function writeUsers(data) {
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
-    try {
-      await put(BLOB_PATH, JSON.stringify(data, null, 2), {
-        access: 'public',
-        addRandomSuffix: false,
-        allowOverwrite: true,
-        contentType: 'application/json',
-      });
-      return true;
-    } catch (err) {
-      console.error('Error writing users to Vercel Blob:', err);
-    }
-  }
-
-  try {
-    const dir = path.dirname(LOCAL_PATH);
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(LOCAL_PATH, JSON.stringify(data, null, 2), 'utf-8');
-    return true;
-  } catch (err) {
-    console.error('Error writing users to local file:', err);
-    return false;
-  }
-}
-
-module.exports = async (req, res) => {
+module.exports = withDatabase(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
 
   if (req.method === 'OPTIONS') {
@@ -70,7 +16,7 @@ module.exports = async (req, res) => {
   }
 
   const method = req.method;
-  if (!requireAuth(req, res)) return;
+  if (!await requireAdmin(req, res)) return;
 
   if (method === 'GET') {
     const users = await readUsers();
@@ -84,18 +30,31 @@ module.exports = async (req, res) => {
     }
 
     const { id, name, login, ra, password } = body || {};
-    if (!name || !login) {
+    if (!text(name, 120) || !text(login, 120) || (ra && !text(ra, 30))) {
       return res.status(400).json({ ok: false, error: 'Nome e login são obrigatórios.' });
     }
 
     const users = await readUsers();
     const index = users.findIndex(u => String(u.id) === String(id));
+    const role = body?.role || (index >= 0 ? users[index].role || 'admin' : 'operator');
+    if (!['admin', 'operator'].includes(role)) return res.status(400).json({ ok: false, error: 'Perfil de acesso inválido.' });
+    if (index >= 0 && users[index].role !== 'operator' && role !== 'admin' && users.filter(user => user.role !== 'operator').length === 1) return res.status(409).json({ ok: false, error: 'Mantenha pelo menos um administrador no sistema.' });
+    if (users.some((user, i) => i !== index && String(user.login).trim().toLocaleLowerCase('pt-BR') === login.trim().toLocaleLowerCase('pt-BR'))) {
+      return res.status(409).json({ ok: false, error: 'Este login já está cadastrado.' });
+    }
+    if (ra && users.some((user, i) => i !== index && String(user.ra || '').trim().toLocaleLowerCase('pt-BR') === ra.trim().toLocaleLowerCase('pt-BR'))) {
+      return res.status(409).json({ ok: false, error: 'Este RA já está cadastrado.' });
+    }
+    if (password !== undefined && password !== '' && (typeof password !== 'string' || password.length < 3 || password.length > 200)) {
+      return res.status(400).json({ ok: false, error: 'A senha deve ter entre 3 e 200 caracteres.' });
+    }
 
     const userData = {
-      id: id || (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+      id: index >= 0 ? users[index].id : randomUUID(),
       name: String(name).trim(),
       login: String(login).trim(),
       ra: String(ra || '').trim(),
+      role,
       password: password ? hashPassword(String(password)) : (index >= 0 ? users[index].password : ''),
       updatedAt: new Date().toISOString()
     };
@@ -115,6 +74,9 @@ module.exports = async (req, res) => {
     if (!id) return res.status(400).json({ ok: false, error: 'ID não fornecido.' });
 
     let users = await readUsers();
+    if (!users.some(user => String(user.id) === String(id))) return res.status(404).json({ ok: false, error: 'Usuário não encontrado.' });
+    const removed = users.find(user => String(user.id) === String(id));
+    if (removed.role !== 'operator' && users.filter(user => user.role !== 'operator').length === 1) return res.status(409).json({ ok: false, error: 'Não é possível remover o último administrador.' });
     users = users.filter(u => String(u.id) !== String(id));
     if (!await writeUsers(users)) return res.status(500).json({ ok: false, error: 'Não foi possível remover o usuário do banco online.' });
 
@@ -122,4 +84,4 @@ module.exports = async (req, res) => {
   }
 
   return res.status(405).json({ ok: false, error: 'Método não permitido.' });
-};
+});

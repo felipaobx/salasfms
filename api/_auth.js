@@ -11,7 +11,11 @@ function parseCookies(header = '') {
   return Object.fromEntries(String(header).split(';').map(part => {
     const separator = part.indexOf('=');
     if (separator < 0) return ['', ''];
-    return [part.slice(0, separator).trim(), decodeURIComponent(part.slice(separator + 1).trim())];
+    try {
+      return [part.slice(0, separator).trim(), decodeURIComponent(part.slice(separator + 1).trim())];
+    } catch {
+      return ['', ''];
+    }
   }).filter(([key]) => key));
 }
 
@@ -60,11 +64,24 @@ function clearSessionCookie(req) {
   return `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0${secure ? '; Secure' : ''}`;
 }
 
-function requireAuth(req, res) {
+async function requireAuth(req, res) {
   const session = readSession(req);
-  if (session) return session;
+  if (session) {
+    const { readCollection } = require('./_database');
+    const users = await readCollection('users');
+    const user = users.find(user => String(user.id) === session.id);
+    if (user) return { ...session, name: user.name, role: user.role === 'operator' ? 'operator' : 'admin' };
+  }
   res.status(401).json({ ok: false, error: 'Sessão administrativa necessária.' });
   return null;
 }
 
-module.exports = { createSession, readSession, sessionCookie, clearSessionCookie, requireAuth };
+async function requireAdmin(req, res) {
+  const session = await requireAuth(req, res);
+  if (!session) return null;
+  if (session.role === 'admin') return session;
+  res.status(403).json({ ok: false, error: 'Esta ação está disponível apenas para administradores.' });
+  return null;
+}
+
+module.exports = { createSession, readSession, sessionCookie, clearSessionCookie, requireAuth, requireAdmin, signingSecret };
