@@ -1,0 +1,9 @@
+.env*
+data/
+.agents/
+.codex/
+dist/
+scripts/browser-*.js
+scripts/dev-*.js
+tmp/
+output/

@@ -5,12 +5,23 @@
   "description": "Painel para agendamento de salas de aula - Faculdade Medicina do Sertao",
   "scripts": {
     "start": "node local-server.js",
-    "build": "node -e \"const fs = require('fs'); if (!fs.existsSync('dist')) fs.mkdirSync('dist'); ['index.html','aluno.html','styles.css','app2.js','aluno.js','ensalamento-data.js'].forEach(f => fs.copyFileSync(f, 'dist/' + f)); fs.cpSync('assets', 'dist/assets', { recursive: true }); console.log('Build complete');\"",
-    "check": "node --check app2.js && node --check aluno.js && node --check local-server.js && node --check api/_auth.js && node --check api/_password.js && node --check api/reservations.js && node --check api/users.js && node --check api/auth.js && node --check api/rooms.js && node --check api/qr.js"
+    "demo": "node scripts/demo-server.js",
+    "build": "node -e \"const fs = require('fs'); if (!fs.existsSync('dist')) fs.mkdirSync('dist'); ['index.html','aluno.html','styles.css','app2.js','aluno.js','receipt.js','ensalamento-data.js','booking-policy.js','admin-booking.js','reservation-clock.js','reports.js'].forEach(f => fs.copyFileSync(f, 'dist/' + f)); fs.copyFileSync('node_modules/pdf-lib/dist/pdf-lib.min.js', 'assets/pdf-lib.min.js'); fs.cpSync('assets', 'dist/assets', { recursive: true }); console.log('Build complete');\"",
+    "check": "node --check reservation-clock.js && node --check app2.js && node --check aluno.js && node --check local-server.js && node --check api/_auth.js && node --check api/_password.js && node --check api/reservations.js && node --check api/users.js && node --check api/auth.js && node --check api/rooms.js && node --check api/qr.js && node --check api/_database.js && node --check api/_validation.js && node --check api/notifications.js && node --check receipt.js && node --check api/_audit.js && node --check api/audit.js && node --check api/_reservation-access.js && node --check api/student-reservation.js && node --check booking-policy.js && node --check admin-booking.js && node --check api/students.js && node --check api/booking-policy.js && node --check api/_postgres.js && node --check api/_mongodb.js && node --check api/_mongodb-config.js && node --check scripts/import-mongodb.js && node --check reports.js",
+    "test": "node scripts/test-database.js",
+    "test:booking": "node scripts/test-current-hour.js && node scripts/test-student-reservations.js && node scripts/test-booking-policy.js && node scripts/test-student-management.js",
+    "import:mongodb": "node --env-file=.env.mongodb.local scripts/import-mongodb.js",
+    "test:mongodb": "node --env-file=.env.mongodb.local scripts/test-database.js",
+    "test:reports": "node scripts/test-reports.js"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.0",
-    "qrcode": "^1.5.4",
-    "xlsx": "^0.18.5"
+    "mongodb": "^7.7.0",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }
